@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: wisdomoracle-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    healthCheckPath: /health
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: WEBHOOK_MODE
+        value: "true"
+      - key: PORT
+        fromService:
+          type: web
+          name: wisdomoracle-bot
+          property: port
